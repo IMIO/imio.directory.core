@@ -5,7 +5,10 @@ Changelog
 2.0.1 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- WEB-4543 : Add an optional ``smartweb_site_url`` field on entities: the URL of the public
+  SmartWeb site of the entity (http or https). Only a Manager changes it (``cmf.ManagePortal``);
+  everyone reads it, the REST API included, so that mcp-omnia links its answers to that website.
+  [boulch]
 
 
 2.0.0 (2026-11-20)
