@@ -82,6 +82,21 @@ class TestIndexes(unittest.TestCase):
         indexes = catalog.getIndexDataForRID(brain.getRID())
         self.assertEqual(indexes.get("container_uid"), entity2.UID())
 
+    def test_contact_type_index_and_metadata(self):
+        contact = api.content.create(
+            container=self.entity,
+            type="imio.directory.Contact",
+            title="Contact",
+        )
+        contact.type = "position"
+        contact.reindexObject()
+        catalog = api.portal.get_tool("portal_catalog")
+        brain = api.content.find(contact_type="position")[0]
+        self.assertEqual(brain.UID, contact.UID())
+        self.assertEqual(brain.contact_type, "position")
+        indexes = catalog.getIndexDataForRID(brain.getRID())
+        self.assertEqual(indexes.get("contact_type"), "position")
+
     def test_searchable_text_index(self):
         contact = api.content.create(
             container=self.entity,

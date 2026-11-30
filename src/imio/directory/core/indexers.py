@@ -70,6 +70,11 @@ def description_en(obj):
 
 
 @indexer(IContact)
+def contact_type(obj):
+    return obj.type
+
+
+@indexer(IContact)
 def container_uid(obj):
     uid = get_entity_uid_for_contact(obj)
     return uid

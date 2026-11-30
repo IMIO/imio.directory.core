@@ -301,3 +301,10 @@ def reindex_solr(context):
     maintenance = portal.unrestrictedTraverse("@@solr-maintenance")
     maintenance.clear()
     maintenance.reindex()
+
+
+def reindex_contact_type(context):
+    brains = api.content.find(portal_type="imio.directory.Contact")
+    for brain in brains:
+        brain.getObject().reindexObject(idxs=["contact_type"])
+    logger.info(f"Filled contact_type metadata for {len(brains)} contacts")

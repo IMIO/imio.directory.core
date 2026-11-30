@@ -47,6 +47,11 @@
       />
 
   <adapter
+      name="contact_type"
+      factory=".indexers.contact_type"
+      />
+
+  <adapter
       name="container_uid"
       factory=".indexers.container_uid"
       />

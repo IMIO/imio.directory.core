@@ -274,4 +274,13 @@
         />
   </genericsetup:upgradeSteps>
 
+  <genericsetup:upgradeStep
+      title="Fill contact_type metadata"
+      description="The contact_type column read a missing attribute: it was always empty"
+      profile="imio.directory.core:default"
+      source="1020"
+      destination="1021"
+      handler=".upgrades.reindex_contact_type"
+      />
+
 </configure>
